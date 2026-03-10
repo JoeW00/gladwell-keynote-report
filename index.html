@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malcolm Gladwell — 曲線的形狀 | Gartner IT Symposium 主題演講重點報告</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --ink-light: #4a4a6a;
+    --ink-muted: #8888a8;
+    --bg: #faf9f7;
+    --bg-warm: #f5f3ef;
+    --accent: #c44b2b;
+    --accent-light: #e8634a;
+    --accent-bg: #fdf0ed;
+    --teal: #1a6b5a;
+    --teal-light: #e8f4f0;
+    --gold: #b8860b;
+    --card-shadow: 0 2px 40px rgba(26, 26, 46, 0.06);
+    --card-shadow-hover: 0 8px 60px rgba(26, 26, 46, 0.1);
+    --radius: 16px;
+    --section-gap: clamp(80px, 10vw, 140px);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans TC', 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 48px);
+  }
+
+  /* ─── Hero ─── */
+  .hero {
+    padding: clamp(60px, 12vw, 160px) 0 clamp(40px, 8vw, 100px);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    right: -300px;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(196, 75, 43, 0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(11px, 1.2vw, 13px);
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-label::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 24px;
+    max-width: 800px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(16px, 2vw, 20px);
+    color: var(--ink-light);
+    line-height: 1.8;
+    max-width: 640px;
+    font-weight: 400;
+  }
+
+  .hero-meta {
+    margin-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .hero-meta span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hero-meta .dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--ink-muted);
+  }
+
+  /* ─── Thesis banner ─── */
+  .thesis {
+    background: var(--ink);
+    color: #fff;
+    padding: clamp(48px, 6vw, 80px) 0;
+    position: relative;
+  }
+
+  .thesis-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 48px);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .thesis-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  .thesis blockquote {
+    font-size: clamp(20px, 3vw, 28px);
+    line-height: 1.6;
+    font-weight: 500;
+  }
+
+  .thesis blockquote strong {
+    color: var(--accent-light);
+    font-weight: 700;
+  }
+
+  .thesis .attribution {
+    margin-top: 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  @media (max-width: 640px) {
+    .thesis-inner { grid-template-columns: 1fr; gap: 20px; }
+    .thesis-icon { width: 48px; height: 48px; font-size: 22px; }
+  }
+
+  /* ─── Sections ─── */
+  section {
+    padding: var(--section-gap) 0;
+  }
+
+  .section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(11px, 1.1vw, 12px);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: var(--ink);
+  }
+
+  .section-desc {
+    font-size: clamp(15px, 1.6vw, 18px);
+    color: var(--ink-light);
+    max-width: 640px;
+    margin-bottom: 48px;
+    line-height: 1.8;
+  }
+
+  /* ─── Case study cards ─── */
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 24px;
+  }
+
+  .case-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+
+  .case-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--card-shadow-hover);
+  }
+
+  .case-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  }
+
+  .case-card.teal::before {
+    background: linear-gradient(90deg, var(--teal), #2a9d8f);
+  }
+
+  .case-card.gold::before {
+    background: linear-gradient(90deg, var(--gold), #daa520);
+  }
+
+  .case-number {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .case-card.teal .case-number { color: var(--teal); }
+  .case-card.gold .case-number { color: var(--gold); }
+
+  .case-card h3 {
+    font-size: clamp(18px, 2vw, 22px);
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+
+  .case-card p {
+    font-size: 15px;
+    color: var(--ink-light);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  .case-stat {
+    background: var(--bg-warm);
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: auto;
+  }
+
+  .case-stat .num {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 800;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .case-card.teal .case-stat .num { color: var(--teal); }
+  .case-card.gold .case-stat .num { color: var(--gold); }
+
+  .case-stat .label {
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  /* ─── Stats row ─── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    gap: 20px;
+    margin: 48px 0;
+  }
+
+  .stat-box {
+    background: #fff;
+    border-radius: 14px;
+    padding: 28px 24px;
+    text-align: center;
+    box-shadow: var(--card-shadow);
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+
+  .stat-box .big-num {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-box .stat-label {
+    font-size: 14px;
+    color: var(--ink-muted);
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+
+  /* ─── Insight blocks ─── */
+  .insight-block {
+    background: var(--teal-light);
+    border-left: 4px solid var(--teal);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 32px 36px;
+    margin: 40px 0;
+  }
+
+  .insight-block h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--teal);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .insight-block p {
+    font-size: 16px;
+    color: var(--ink);
+    line-height: 1.8;
+  }
+
+  /* ─── Distribution diagram ─── */
+  .distribution-diagram {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 40px;
+    box-shadow: var(--card-shadow);
+    margin: 48px 0;
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+
+  .dist-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+
+  @media (max-width: 640px) {
+    .dist-compare { grid-template-columns: 1fr; }
+  }
+
+  .dist-item h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+
+  .dist-visual {
+    height: 120px;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 2px;
+    padding: 0 20px;
+  }
+
+  .bar {
+    background: var(--ink);
+    border-radius: 3px 3px 0 0;
+    opacity: 0.15;
+    flex: 1;
+    max-width: 20px;
+    transition: all 0.3s ease;
+  }
+
+  /* Normal distribution bars */
+  .normal .bar:nth-child(1) { height: 10%; }
+  .normal .bar:nth-child(2) { height: 20%; }
+  .normal .bar:nth-child(3) { height: 35%; }
+  .normal .bar:nth-child(4) { height: 55%; }
+  .normal .bar:nth-child(5) { height: 75%; }
+  .normal .bar:nth-child(6) { height: 90%; opacity: 0.3; }
+  .normal .bar:nth-child(7) { height: 100%; opacity: 0.5; background: var(--teal); }
+  .normal .bar:nth-child(8) { height: 90%; opacity: 0.3; }
+  .normal .bar:nth-child(9) { height: 75%; }
+  .normal .bar:nth-child(10) { height: 55%; }
+  .normal .bar:nth-child(11) { height: 35%; }
+  .normal .bar:nth-child(12) { height: 20%; }
+  .normal .bar:nth-child(13) { height: 10%; }
+
+  /* Asymmetric distribution bars */
+  .asym .bar { height: 100%; opacity: 0.3; background: var(--teal); }
+  .asym .bar:nth-child(10) { height: 95%; opacity: 0.25; }
+  .asym .bar:nth-child(11) { height: 60%; opacity: 0.2; }
+  .asym .bar:nth-child(12) { height: 30%; opacity: 0.15; }
+  .asym .bar:nth-child(13) { height: 15%; opacity: 0.12; background: var(--accent); opacity: 1; }
+
+  .asym .bar:nth-child(1),
+  .asym .bar:nth-child(2),
+  .asym .bar:nth-child(3),
+  .asym .bar:nth-child(4),
+  .asym .bar:nth-child(5),
+  .asym .bar:nth-child(6),
+  .asym .bar:nth-child(7),
+  .asym .bar:nth-child(8),
+  .asym .bar:nth-child(9) { height: 100%; opacity: 0.3; background: var(--teal); }
+
+  .dist-caption {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+
+  /* ─── Takeaway / CTA ─── */
+  .takeaway {
+    background: linear-gradient(135deg, var(--ink) 0%, #2a2a4e 100%);
+    color: #fff;
+    padding: clamp(60px, 8vw, 100px) 0;
+    text-align: center;
+  }
+
+  .takeaway h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 800;
+    margin-bottom: 24px;
+    line-height: 1.2;
+  }
+
+  .takeaway h2 em {
+    color: var(--accent-light);
+    font-style: italic;
+  }
+
+  .takeaway p {
+    font-size: clamp(16px, 1.8vw, 20px);
+    color: rgba(255,255,255,0.7);
+    max-width: 640px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+
+  /* ─── Key points list ─── */
+  .key-points {
+    list-style: none;
+    display: grid;
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .key-points li {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px 28px;
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 16px;
+    align-items: start;
+    box-shadow: var(--card-shadow);
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+
+  .kp-num {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    color: #fff;
+    background: var(--accent);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .kp-text {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--ink);
+  }
+
+  .kp-text strong {
+    color: var(--ink);
+  }
+
+  /* ─── Footer ─── */
+  footer {
+    padding: 40px 0;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--ink-muted);
+    border-top: 1px solid rgba(0,0,0,0.06);
+  }
+
+  /* ─── Animations ─── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── Print ─── */
+  @media print {
+    .hero { padding: 40px 0 20px; }
+    section { padding: 40px 0; }
+    .case-card, .stat-box { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── Hero ─── -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-label">Keynote Key Points Report</div>
+    <h1>曲線的<em>形狀</em></h1>
+    <p class="hero-subtitle">
+      多數問題並非常態分佈——認清「極端不對稱分佈」，才能找到真正的解法。Malcolm Gladwell 在 Gartner IT Symposium 的主題演講精華整理。
+    </p>
+    <div class="hero-meta">
+      <span>Malcolm Gladwell</span>
+      <span class="dot"></span>
+      <span>Gartner IT Symposium/Xpo</span>
+      <span class="dot"></span>
+      <span>約 43 分鐘</span>
+    </div>
+  </div>
+</header>
+
+<!-- ─── Core Thesis ─── -->
+<div class="thesis">
+  <div class="thesis-inner">
+    <div class="thesis-icon">?</div>
+    <div>
+      <blockquote>
+        我們習慣用<strong>常態分佈</strong>理解世界——重心在中間，服務大多數人。但當問題的曲線<strong>極端不對稱</strong>時，我們就會手忙腳亂、判斷失誤。解決問題之前，請先問：<strong>「曲線的形狀是什麼？」</strong>
+      </blockquote>
+      <div class="attribution">— Malcolm Gladwell，《Revenge of the Tipping Point》作者</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Distribution Diagram ─── -->
+<section>
+  <div class="container">
+    <div class="section-label">核心概念</div>
+    <h2 class="section-title">常態分佈 vs. 極端不對稱分佈</h2>
+    <p class="section-desc">
+      大多數人理解世界的預設方式是鐘形曲線：重心在中間、兩端遞減。然而許多真實世界的問題呈現完全不同的形態——絕大多數集中在一端，極少數人卻造成絕大多數的影響。
+    </p>
+
+    <div class="distribution-diagram fade-in">
+      <div class="dist-compare">
+        <div class="dist-item">
+          <h4>常態分佈（鐘形曲線）</h4>
+          <div class="dist-visual normal">
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            <div class="bar"></div>
+          </div>
+          <p class="dist-caption">大多數人集中在中間，兩端對稱遞減</p>
+        </div>
+        <div class="dist-item">
+          <h4>極端不對稱分佈</h4>
+          <div class="dist-visual asym">
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            <div class="bar"></div>
+          </div>
+          <p class="dist-caption">絕大多數人在同一端，極少數人造成極大影響</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box fade-in">
+        <div class="big-num">36x</div>
+        <div class="stat-label">超級傳播者的氣溶膠<br>是一般人的倍數</div>
+      </div>
+      <div class="stat-box fade-in">
+        <div class="big-num">0.2%</div>
+        <div class="stat-label">的醫生開出的 OxyContin<br>等同 62% 醫生的總量</div>
+      </div>
+      <div class="stat-box fade-in">
+        <div class="big-num">5%</div>
+        <div class="stat-label">的汽車製造了<br>丹佛 55% 的空氣污染</div>
+      </div>
+      <div class="stat-box fade-in">
+        <div class="big-num">0.1%</div>
+        <div class="stat-label">的使用者產生了<br>80% 的線上假新聞</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Case Studies ─── -->
+<section style="background: var(--bg-warm); padding-top: var(--section-gap); padding-bottom: var(--section-gap);">
+  <div class="container">
+    <div class="section-label">案例分析</div>
+    <h2 class="section-title">七個極端不對稱的真實案例</h2>
+    <p class="section-desc">
+      Gladwell 透過七個跨領域的案例，說明從公共衛生到犯罪、從環保到政治，極端不對稱分佈無處不在。
+    </p>
+
+    <div class="cases-grid">
+      <!-- Case 1 -->
+      <div class="case-card fade-in">
+        <div class="case-number">CASE 01</div>
+        <h3>COVID 超級傳播者</h3>
+        <p>
+          2020 年 2 月，百健（Biogen）在波士頓萬豪酒店的 175 人領導力會議上，一位「指標先生」在傳染窗口期處於通風不良的宴會廳中，最終導致全球 30 萬人感染。研究發現，200 名受試者中有人產生的氣溶膠是常人的 36 倍。
+        </p>
+        <div class="case-stat">
+          <span class="num">300,000</span>
+          <span class="label">人感染，始於一場 175 人的會議</span>
+        </div>
+      </div>
+
+      <!-- Case 2 -->
+      <div class="case-card teal fade-in">
+        <div class="case-number">CASE 02</div>
+        <h3>鴉片類藥物危機</h3>
+        <p>
+          Purdue Pharma 發現處方醫生呈極端不對稱分佈：62% 的醫生幾乎不開 OxyContin，但最頂端 0.2%（358 人）的開藥量等同底部近十萬名醫生。Purdue 刻意鎖定這些「害群之馬」，最終 1% 的醫生開了 50% 的 OxyContin。
+        </p>
+        <div class="case-stat">
+          <span class="num">1%</span>
+          <span class="label">的醫生開了全美 50% 的 OxyContin</span>
+        </div>
+      </div>
+
+      <!-- Case 3 -->
+      <div class="case-card gold fade-in">
+        <div class="case-number">CASE 03</div>
+        <h3>洛杉磯銀行搶劫潮</h3>
+        <p>
+          90 年代洛杉磯佔全美四分之一的銀行搶劫案，但主要由少數人完成。Casper 和 Steedog 兩人「外包」搶劫，一年半內搶了 175 家銀行，至今仍是世界紀錄。「洋基盜匪」一年搶了 65 家。
+        </p>
+        <div class="case-stat">
+          <span class="num">175</span>
+          <span class="label">家銀行，僅被兩個人搶劫</span>
+        </div>
+      </div>
+
+      <!-- Case 4 -->
+      <div class="case-card fade-in">
+        <div class="case-number">CASE 04</div>
+        <h3>網路犯罪：朴正赫</h3>
+        <p>
+          從索尼駭客事件、WannaCry 癱瘓英國 NHS、到孟加拉央行 8100 萬美元劫案，高階資安專家坦言：「很多時候我只擔心一個人。」一個北韓駭客就是整個產業最大的威脅。
+        </p>
+        <div class="case-stat">
+          <span class="num">$81M</span>
+          <span class="label">孟加拉央行劫案金額</span>
+        </div>
+      </div>
+
+      <!-- Case 5 -->
+      <div class="case-card teal fade-in">
+        <div class="case-number">CASE 05</div>
+        <h3>社群媒體毒性</h3>
+        <p>
+          97% 的政治貼文來自 10% 的使用者。80% 的線上假新聞來自 0.1% 的使用者。疫情期間 75% 的疫苗虛假貼文僅來自 3 個來源。我們以為社會嚴重分裂，其實是被極少數人的聲量所欺騙。
+        </p>
+        <div class="case-stat">
+          <span class="num">97%</span>
+          <span class="label">政治貼文來自 10% 使用者</span>
+        </div>
+      </div>
+
+      <!-- Case 6 -->
+      <div class="case-card gold fade-in">
+        <div class="case-number">CASE 06</div>
+        <h3>汽車空氣污染</h3>
+        <p>
+          丹佛研究者 Don Stedman 用汽車版 APS 掃描高速公路上的車輛，發現 5% 的車輛製造了 55% 的空氣污染。現行排放檢測系統建立在常態分佈假設上，25 年來毫無改善。
+        </p>
+        <div class="case-stat">
+          <span class="num">55%</span>
+          <span class="label">的汽車污染來自 5% 的車輛</span>
+        </div>
+      </div>
+
+      <!-- Case 7 -->
+      <div class="case-card fade-in">
+        <div class="case-number">CASE 07</div>
+        <h3>警察過度使用武力</h3>
+        <p>
+          LAPD 研究顯示，8,500 名警察中 183 人在四年內收到四次以上投訴，一人累積 16 次。Derek Chauvin 職業生涯有 18 次投訴和 3 起槍擊事件。這不是制度危機，是未能清除「害群之馬」的問題。
+        </p>
+        <div class="case-stat">
+          <span class="num">18</span>
+          <span class="label">次投訴，Chauvin 的職涯紀錄</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Why We Fail ─── -->
+<section>
+  <div class="container">
+    <div class="section-label">分析</div>
+    <h2 class="section-title">我們為何應對失敗？</h2>
+    <p class="section-desc">
+      Gladwell 歸納出三個原因，解釋為什麼社會在面對極端不對稱分佈時一再犯錯。
+    </p>
+
+    <ul class="key-points">
+      <li class="fade-in">
+        <div class="kp-num">1</div>
+        <div class="kp-text">
+          <strong>認知慣性：預設常態分佈。</strong>我們的心智模型預設所有事物都呈鐘形曲線。COVID 期間，公衛專家堅持「每個人傳染力相同」的假設，忽略化學家早期提出的超級傳播者觀點，直到大量證據才修正認知。
+        </div>
+      </li>
+      <li class="fade-in">
+        <div class="kp-num">2</div>
+        <div class="kp-text">
+          <strong>不方便的真相：解法太複雜。</strong>即便我們知道 5% 的車造成 55% 的污染，要在路上攔截這些車輛在執行上極其困難。Stedman 的方案提出 25 年，丹佛至今未採用，因為「我們寧願忍受髒空氣，也不想面對執行的麻煩」。
+        </div>
+      </li>
+      <li class="fade-in">
+        <div class="kp-num">3</div>
+        <div class="kp-text">
+          <strong>政治因素：聚焦少數人感覺「不夠重視問題」。</strong>喬治·佛洛伊德案後，「這是系統性問題」的說法比「這是少數害群之馬」更有政治號召力。但 Gladwell 認為，正確診斷分佈形狀才是真正認真對待問題的表現。
+        </div>
+      </li>
+    </ul>
+
+    <div class="insight-block fade-in">
+      <h4>Gladwell 的核心觀點</h4>
+      <p>
+        不是每個問題都需要系統性的、全面的解法。當問題呈極端不對稱分佈時，解決方案是精準鎖定邊緣的極少數人——而非對所有人施加均等的限制。COVID 不需要每個人都待在家裡，只需要找到超級傳播者。鴉片危機不需要改革整個醫療系統，只需要處理那 358 名醫生。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Takeaway ─── -->
+<div class="takeaway">
+  <div class="container">
+    <h2>在解決問題之前，<br>先問：<em>「曲線的形狀是什麼？」</em></h2>
+    <p>
+      Gladwell 對所有聽眾提出的挑戰：作為懂得用數字講故事的人，在學校董事會、市民大會、與候選人交談，或只是和朋友聊天時——當問題出現，請先舉手說：「讓我們先問一個問題——曲線的形狀是什麼？」因為曲線的形狀，真的很重要。
+    </p>
+  </div>
+</div>
+
+<!-- ─── Footer ─── -->
+<footer>
+  <div class="container">
+    <p>本報告根據 Malcolm Gladwell 於 Gartner IT Symposium/Xpo 主題演講內容整理</p>
+    <p style="margin-top: 4px;">《Revenge of the Tipping Point: Overstories, Superspreaders, and the Rise of Social Engineering》</p>
+  </div>
+</footer>
+
+<script>
+// IntersectionObserver for fade-in animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, index) => {
+    if (entry.isIntersecting) {
+      // Stagger siblings
+      const siblings = entry.target.parentElement.querySelectorAll('.fade-in');
+      let delay = 0;
+      siblings.forEach((sib, i) => {
+        if (sib === entry.target) delay = i * 80;
+      });
+      setTimeout(() => entry.target.classList.add('visible'), delay);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
